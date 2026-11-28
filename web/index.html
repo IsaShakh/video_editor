@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="studio-token" content="__TOKEN__"><meta name="theme-color" content="#15171a">
+<title>Склейка — монтажная</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Склейка"><span class="brand-icon"><i></i><i></i><i></i></span>Склейка</a>
+  <span class="top-divider"></span><span class="workspace-label">Монтажная</span>
+  <div class="project-select"><span data-icon="folder"></span><select id="projects" aria-label="Открыть проект"></select></div>
+  <button class="icon-button" id="create" title="Создать проект" aria-label="Создать проект"><span data-icon="plus"></span></button>
+</header>
+<main>
+  <div class="title-row"><div><div class="path"><span>Проекты</span><span class="slash">/</span><span>Монтажная</span></div><h1 id="project-title">Монтажная</h1></div>
+    <a class="primary export disabled" id="export" aria-disabled="true"><span data-icon="download"></span>Экспорт MP4</a></div>
+  <div class="desk">
+    <aside class="panel library">
+      <div class="section-head"><h2>Исходники</h2><span class="total" id="asset-count">0</span></div>
+      <button class="add" id="add-assets"><span data-icon="plus"></span>Добавить видео</button>
+      <div id="sources"></div>
+    </aside>
+    <section class="panel viewer" aria-label="Просмотр видео">
+      <div class="viewer-head"><h2><span data-icon="monitor"></span>Просмотр</h2><span class="format" id="format"></span></div>
+      <div id="stage" class="stage">
+        <video id="movie" preload="metadata" playsinline></video>
+        <div id="empty-preview"><span class="empty-icon" data-icon="film"></span><h3 id="empty-title">Добавьте исходники</h3><p id="empty-help">Дубли, запись экрана и референсы появятся в медиатеке.</p></div>
+      </div>
+      <div class="transport"><input type="range" id="seek" min="0" max="0" value="0" aria-label="Позиция просмотра">
+        <div class="play-row"><button class="play icon-button" id="play" aria-label="Воспроизвести" title="Пробел"><span data-icon="play"></span></button>
+          <div class="time"><strong id="time">00:00:00</strong><span>/</span><span id="duration">00:00:00</span></div>
+          <button class="icon-button" id="mute" aria-label="Выключить звук"><span data-icon="volume"></span></button>
+          <button class="icon-button" id="full" aria-label="Во весь экран"><span data-icon="maximize"></span></button>
+        </div>
+      </div>
+      <div class="view-caption"><span id="selected-label">Предпросмотр</span><span id="selected-type"></span></div>
+    </section>
+    <aside class="panel review">
+      <div class="section-head"><h2>Версии</h2><span class="total" id="version-count">0</span></div>
+      <div id="versions"></div>
+      <div class="notes-head section-head"><h2>Замечания</h2><span class="total" id="note-count">0</span></div>
+      <div id="notes"></div>
+      <form id="note-form"><label for="note">Замечание к кадру</label><textarea id="note" maxlength="4000" rows="3" placeholder="Что изменить в монтаже?"></textarea>
+      <div class="form-foot"><span class="frame-chip" id="note-time">00:00:00</span><button class="send" id="send" aria-label="Сохранить замечание" title="Сохранить замечание"><span data-icon="arrow"></span></button></div></form>
+    </aside>
+  </div>
+</main>
+<dialog id="project-dialog"><form id="project-form"><div class="dialog-head"><h2>Новый проект</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><span data-icon="x"></span></button></div><label for="new-name">Название</label><input id="new-name" maxlength="120" required placeholder="Мой ролик"><button class="primary" type="submit">Создать проект</button></form></dialog>
+<dialog id="import-dialog"><form id="import-form"><div class="dialog-head"><h2>Добавить видео</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><span data-icon="x"></span></button></div>
+<label for="role">Назначение</label><select id="role"><option value="camera">Дубли в камеру</option><option value="screen">Запись экрана</option><option value="reference">Референсы</option></select>
+<label for="files">Видеофайлы</label><input id="files" type="file" accept="video/*,.mkv,.mov,.avi" multiple required>
+<span class="help" id="import-status"></span><button class="primary" id="submit-import" type="submit">Добавить в проект</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

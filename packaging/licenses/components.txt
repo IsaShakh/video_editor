@@ -1,0 +1,18 @@
+Состав автономного комплекта «Склейка»
+
+FFmpeg — https://ffmpeg.org — сборки с libx264 и libass.
+Исходный код — https://github.com/FFmpeg/FFmpeg
+Версия для Windows — https://www.gyan.dev/ffmpeg/builds/
+Версия для macOS — https://formulae.brew.sh/formula/ffmpeg-full
+
+whisper.cpp и модель Whisper small
+https://github.com/ggml-org/whisper.cpp
+https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-small.bin
+
+Windows x64
+Python embeddable distribution — https://www.python.org/downloads/windows/
+Лицензия Python включена в runtime/python/LICENSE.txt.
+Microsoft Visual C++ Runtime и OpenMP — https://aka.ms/vc14/vc_redist.x64.exe
+Условия Microsoft — https://visualstudio.microsoft.com/license-terms/
+
+Inter — https://github.com/rsms/inter
